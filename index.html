@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>Walentynka ❤️</title>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+    body {
+        font-family: 'Comic Sans MS', Arial, sans-serif;
+        background: linear-gradient(135deg, #ffe0ec, #fff5f8);
+        text-align: center;
+        height: 100vh;
+        margin: 0;
+        overflow: hidden;
+    }
+
+    h1 {
+        margin-top: 120px;
+        font-size: 42px;
+        color: #ff3b6f;
+    }
+
+    p {
+        font-size: 22px;
+    }
+
+    button {
+        font-size: 24px;
+        padding: 14px 34px;
+        border: none;
+        border-radius: 14px;
+        cursor: pointer;
+        position: absolute;
+        transition: transform 0.1s;
+    }
+
+    button:hover {
+        transform: scale(1.1);
+    }
+
+    #yes {
+        background: #ff4d79;
+        color: white;
+        left: 42%;
+        top: 320px;
+    }
+
+    #no {
+        background: #777;
+        color: white;
+        left: 55%;
+        top: 320px;
+    }
+
+    .petal {
+        position: fixed;
+        top: -50px;
+        font-size: 24px;
+        pointer-events: none;
+        animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+        to {
+            transform: translateY(110vh) rotate(360deg);
+            opacity: 0;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<h1>will you be my valentine? 💌</h1>
+
+<button id="yes">yes</button>
+<button id="no">no</button>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+
+noBtn.addEventListener("mouseover", () => {
+    const x = Math.random() * (window.innerWidth - 160);
+    const y = Math.random() * (window.innerHeight - 100);
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+});
+
+function startPetals() {
+    const interval = setInterval(() => {
+        const petal = document.createElement("div");
+        petal.className = "petal";
+        petal.innerText = "🌹";
+
+        petal.style.left = Math.random() * window.innerWidth + "px";
+        petal.style.animationDuration = 3 + Math.random() * 3 + "s";
+
+        document.body.appendChild(petal);
+
+        setTimeout(() => petal.remove(), 6000);
+    }, 150);
+
+    setTimeout(() => clearInterval(interval), 5000);
+}
+
+yesBtn.onclick = () => {
+
+    let duration = 2500;
+    let end = Date.now() + duration;
+
+    (function frame() {
+        confetti({
+            particleCount: 8,
+            spread: 80,
+            origin: { 
+                x: Math.random(), 
+                y: Math.random() - 0.2 
+            }
+        });
+        if (Date.now() < end) requestAnimationFrame(frame);
+    })();
+
+    setTimeout(() => {
+        document.body.innerHTML = `
+            <h1>Wiedziałem! 🥰</h1>
+            <img src="https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExdHVuNTJyM2l6YW9sanViNXl3b2FzM2FuYzFpY2xqemlqOW91bG14YSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/MDJ9IbxxvDUQM/giphy.gif" style="width:500px;border-radius:20px;margin-top:20px">
+        `;
+
+        startPetals();
+    }, 1800);
+};
+</script>
+
+</body>
+</html>
